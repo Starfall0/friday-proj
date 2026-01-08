@@ -1,0 +1,175 @@
+.hud-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    /* Let clicks pass through to the canvas */
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Common sidebar styles */
+.hud-sidebar {
+    width: 15vw;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+/* Left Sidebar */
+.hud-left {
+    background: linear-gradient(90deg, rgba(0, 20, 40, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+    border-right: 2px solid rgba(0, 255, 255, 0.2);
+    padding-left: 20px;
+}
+
+/* Right Sidebar */
+.hud-right {
+    background: linear-gradient(-90deg, rgba(0, 20, 40, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+    border-left: 2px solid rgba(0, 255, 255, 0.2);
+    padding-right: 20px;
+    align-items: flex-end;
+}
+
+/* Tech elements */
+.hud-panel {
+    background: rgba(0, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    padding: 10px;
+    margin: 10px 0;
+    color: cyan;
+    text-shadow: 0 0 5px cyan;
+    font-size: 0.8rem;
+    width: 80%;
+}
+
+.hud-panel h3 {
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+    padding-bottom: 2px;
+    text-transform: uppercase;
+}
+
+.hud-line {
+    height: 2px;
+    background: cyan;
+    width: 50%;
+    margin: 5px 0;
+    box-shadow: 0 0 5px cyan;
+}
+
+.hud-text-small {
+    font-size: 0.6rem;
+    opacity: 0.7;
+    line-height: 1.2;
+}
+
+/* Animations */
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.blink {
+    animation: blink 2s infinite;
+}
+
+/* Dynamic Bar Chart */
+.hud-chart-row {
+    display: flex;
+    align-items: flex-end;
+    height: 40px;
+    gap: 2px;
+    margin-top: 5px;
+}
+
+.hud-chart-bar {
+    width: 6px;
+    background: cyan;
+    opacity: 0.7;
+    animation: bar-fluctuate 1s infinite alternate ease-in-out;
+}
+
+@keyframes bar-fluctuate {
+    0% {
+        height: 10%;
+        opacity: 0.3;
+    }
+
+    100% {
+        height: 100%;
+        opacity: 0.9;
+    }
+}
+
+/* Rotating Reactor */
+.hud-reactor {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    margin: 10px auto;
+}
+
+.hud-reactor-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 4px solid transparent;
+    border-top: 4px solid cyan;
+    border-bottom: 4px solid cyan;
+    border-radius: 50%;
+    animation: spin 4s linear infinite;
+}
+
+.hud-reactor-core {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 30px;
+    height: 30px;
+    background: rgba(0, 255, 255, 0.2);
+    border-radius: 50%;
+    box-shadow: 0 0 10px cyan;
+    animation: pulse 2s infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
